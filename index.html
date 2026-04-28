@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cómo crear tu primera oferta de IA — Nexum Academy</title>
+<meta name="description" content="La guía paso a paso que usamos en Nexum AI para construir ofertas que se venden. 6 módulos, ejemplos reales y el framework de las 6 piezas." />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root {
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #111111;
+  --bg-card: #141414;
+  --bg-card-hover: #1C1C1C;
+  --bg-elevated: #1A1A2E;
+
+  --purple-50: #F5F3FF;
+  --purple-100: #EDE9FE;
+  --purple-200: #DDD6FE;
+  --purple-300: #C4B5FD;
+  --purple-400: #A78BFA;
+  --purple-500: #8B5CF6;
+  --purple-600: #7C3AED;
+  --purple-700: #6D28D9;
+  --purple-800: #5B21B6;
+  --purple-900: #4C1D95;
+
+  --magenta-400: #F0ABFC;
+  --magenta-500: #D946EF;
+  --magenta-600: #C026D3;
+
+  --pink-500: #EC4899;
+
+  --green-500: #10B981;
+  --green-400: #34D399;
+  --yellow-500: #F59E0B;
+  --yellow-400: #FBBF24;
+  --red-500: #EF4444;
+  --red-300: #FCA5A5;
+  --orange-500: #F97316;
+  --orange-300: #FDBA74;
+
+  --text-primary: #FFFFFF;
+  --text-secondary: #D4D4D8;
+  --text-muted: #71717A;
+  --text-dim: #52525B;
+
+  --border-subtle: #27272A;
+  --border-medium: #3F3F46;
+
+  --gradient-brand: linear-gradient(135deg, #8B5CF6, #D946EF);
+  --gradient-brand-hover: linear-gradient(135deg, #7C3AED, #C026D3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-feature-settings: "ss01", "cv11";
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+img, svg { display: block; max-width: 100%; }
+
+::selection { background: var(--purple-600); color: white; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-medium); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--purple-700); }
+
+/* ───────────── UTILS ───────────── */
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.gradient-text {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.deco-line {
+  width: 80px;
+  height: 4px;
+  background: var(--gradient-brand);
+  border-radius: 999px;
+  margin: 24px auto;
+  animation: lineGrow 1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+.deco-line.left { margin-left: 0; margin-right: 0; }
+
+@keyframes lineGrow {
+  from { width: 0; opacity: 0; }
+  to { width: 80px; opacity: 1; }
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: var(--delay, 0ms);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+.badge-pill .star {
+  color: var(--purple-400);
+  font-size: 14px;
+}
+
+.badge-module {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  background: var(--purple-500);
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.badge-mini {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.badge-mini.green { background: var(--green-500); color: white; }
+.badge-mini.purple { background: var(--purple-500); color: white; }
+.badge-mini.magenta { background: var(--magenta-500); color: white; }
+
+/* ───────────── NAVBAR ───────────── */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+.navbar.visible {
+  transform: translateY(0);
+  opacity: 1;
+}
+.navbar-inner {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--purple-400);
+  text-transform: uppercase;
+}
+.navbar-brand img {
+  height: 26px;
+  width: auto;
+}
+.navbar-pills {
+  display: none;
+  gap: 6px;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.navbar-pill {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.navbar-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+  background: var(--bg-card);
+}
+.navbar-pill .num {
+  color: var(--purple-400);
+  font-weight: 700;
+  margin-right: 4px;
+}
+@media (min-width: 1024px) {
+  .navbar-pills { display: flex; }
+}
+
+/* ───────────── HERO ───────────── */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 100px 24px 80px;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.5;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-glow.purple {
+  width: 560px; height: 560px;
+  background: radial-gradient(circle, rgba(139,92,246,0.45), transparent 70%);
+  top: -120px; right: -120px;
+}
+.hero-glow.magenta {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(217,70,239,0.40), transparent 70%);
+  bottom: -120px; left: -120px;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 30%, transparent 80%);
+  z-index: 0;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-logo {
+  height: 72px;
+  width: auto;
+  margin-bottom: 32px;
+  opacity: 0.98;
+}
+@media (min-width: 768px) {
+  .hero-logo { height: 88px; }
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 24px 0;
+}
+.hero h1 .line {
+  display: block;
+}
+.hero h1 .line.gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 660px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 36px 0 28px;
+  overflow-x: auto;
+  padding: 4px 8px;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.hero-pills::-webkit-scrollbar { display: none; }
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+.hero-pill:hover {
+  border-color: var(--purple-500);
+  color: white;
+  transform: translateY(-2px);
+  background: var(--bg-card-hover);
+}
+.hero-pill .num {
+  font-weight: 700;
+  color: var(--purple-400);
+}
+
+.hero-cta-note {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  z-index: 2;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
+
+/* ───────────── MODULE BLOCK ───────────── */
+
+.module {
+  position: relative;
+  padding: 100px 24px;
+  scroll-margin-top: 80px;
+}
+.module:nth-child(even) {
+  background: var(--bg-secondary);
+}
+.module-inner {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.module-header {
+  position: relative;
+  margin-bottom: 48px;
+}
+.module-bignum {
+  position: absolute;
+  top: -60px;
+  left: -10px;
+  font-size: clamp(80px, 14vw, 160px);
+  font-weight: 900;
+  color: var(--purple-500);
+  opacity: 0.06;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+.module-header h2 {
+  position: relative;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: white;
+  margin-top: 16px;
+  max-width: 820px;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 750px;
+  margin-bottom: 20px;
+}
+.lead.center { margin-left: auto; margin-right: auto; text-align: center; }
+
+.section-title {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: white;
+  margin: 16px 0;
+  text-align: center;
+}
+
+/* ───────────── CARDS ───────────── */
+
+.card-base {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid var(--border-subtle);
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.card-highlight {
+  background: var(--bg-elevated);
+  border-left: 4px solid var(--purple-500);
+  border-radius: 12px;
+  padding: 28px;
+}
+.card-highlight h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+.card-highlight ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card-highlight li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.card-highlight li strong {
+  color: white;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+.check-circle {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--purple-500);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.card-highlight .closer {
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.card-quote {
+  background: #0F0A1A;
+  border: 1px solid var(--purple-500);
+  border-radius: 16px;
+  padding: 36px 32px;
+  text-align: center;
+}
+.card-quote .quote {
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 800;
+  color: var(--purple-300);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  margin-bottom: 18px;
+}
+.card-quote p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 0 auto 12px;
+  line-height: 1.65;
+}
+.card-quote p:last-child { margin-bottom: 0; }
+
+.card-tip {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 20px 22px;
+  margin-top: 16px;
+  border: 1px solid var(--border-subtle);
+}
+.card-tip h4 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12px;
+}
+.card-tip ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-left: 6px;
+}
+.card-tip li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.card-tip li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--purple-500);
+}
+
+/* ───────────── MODULE 02: ERRORS ───────────── */
+
+.errors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+@media (min-width: 768px) {
+  .errors-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.error-card {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 26px 24px;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--red-500);
+  overflow: hidden;
+  transition: background 0.3s, transform 0.3s;
+}
+.error-card:hover {
+  background: var(--bg-card-hover);
+  transform: translateY(-3px);
+}
+.error-card .error-num {
+  position: absolute;
+  top: 8px;
+  right: 18px;
+  font-weight: 900;
+  font-size: 56px;
+  color: var(--red-500);
+  opacity: 0.15;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+.error-card-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.error-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red-500);
+}
+.error-icon i { width: 18px; height: 18px; }
+.error-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  line-height: 1.3;
+}
+.error-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.closer-card {
+  background: var(--bg-elevated);
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+}
+.closer-card .lead-line {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.closer-card .sub-line {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ───────────── MODULE 03: QUICK WINS ───────────── */
+
+.qw-features {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 750px;
+  margin: 28px 0 0;
+}
+.qw-feat {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--bg-card);
+  border-radius: 10px;
+  padding: 18px 22px;
+  border: 1px solid var(--border-subtle);
+  transition: background 0.3s, border-color 0.3s;
+}
+.qw-feat:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-medium);
+}
+.qw-feat .icon-bubble {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.qw-feat .icon-bubble i { width: 18px; height: 18px; }
+.qw-feat .ib-yellow { background: rgba(245,158,11,0.15); color: var(--yellow-500); }
+.qw-feat .ib-green { background: rgba(16,185,129,0.15); color: var(--green-500); }
+.qw-feat .ib-purple { background: rgba(139,92,246,0.15); color: var(--purple-500); }
+.qw-feat .ib-magenta { background: rgba(217,70,239,0.15); color: var(--magenta-500); }
+.qw-feat .ib-pink { background: rgba(236,72,153,0.15); color: var(--pink-500); }
+.qw-feat h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.qw-feat p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.divider-pill {
+  width: 100px;
+  height: 2px;
+  background: var(--gradient-brand);
+  border-radius: 999px;
+  margin: 60px auto 32px;
+}
+
+/* Trojan Horse */
+.trojan-card {
+  background: linear-gradient(180deg, #0F0A1A 0%, #0A0A14 100%);
+  border: 1px solid var(--purple-700);
+  border-radius: 16px;
+  padding: 36px 32px;
+  margin-bottom: 36px;
+}
+.trojan-card .emoji {
+  font-size: 48px;
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+.trojan-card p {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.trojan-card p:last-child { margin-bottom: 0; }
+
+.trojan-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  margin: 20px 0 32px;
+}
+@media (min-width: 1024px) {
+  .trojan-flow {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+  }
+}
+
+.tf-block {
+  flex: 1;
+  background: var(--bg-card);
+  border-radius: 14px;
+  padding: 24px 22px;
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tf-block.green { border-top: 3px solid var(--green-500); }
+.tf-block.purple { border-top: 3px solid var(--purple-500); }
+.tf-block.magenta { border-top: 3px solid var(--magenta-500); }
+
+.tf-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tf-icon i { width: 22px; height: 22px; }
+.tf-icon.green { background: rgba(16,185,129,0.15); color: var(--green-500); }
+.tf-icon.purple { background: rgba(139,92,246,0.15); color: var(--purple-500); }
+.tf-icon.magenta { background: rgba(217,70,239,0.15); color: var(--magenta-500); }
+
+.tf-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.01em;
+}
+.tf-example {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.5;
+}
+.tf-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.tf-list li {
+  position: relative;
+  padding-left: 14px;
+}
+.tf-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--purple-400);
+}
+.tf-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.tf-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0;
+  flex-shrink: 0;
+}
+.tf-arrow .arrow-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--purple-400);
+  text-align: center;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  max-width: 120px;
+  line-height: 1.4;
+}
+.tf-arrow .arrow-vis {
+  width: 2px;
+  height: 36px;
+  background: var(--gradient-brand);
+  border-radius: 999px;
+  position: relative;
+}
+.tf-arrow .arrow-vis::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--magenta-500);
+  border-bottom: 2px solid var(--magenta-500);
+}
+@media (min-width: 1024px) {
+  .tf-arrow {
+    flex-direction: column;
+    padding: 0 18px;
+  }
+  .tf-arrow .arrow-vis {
+    width: 60px;
+    height: 2px;
+  }
+  .tf-arrow .arrow-vis::after {
+    bottom: auto;
+    right: -4px;
+    left: auto;
+    top: 50%;
+    transform: translateY(-50%) rotate(-45deg);
+    border-right: 2px solid var(--magenta-500);
+    border-bottom: 2px solid var(--magenta-500);
+    border-top: 0;
+    border-left: 0;
+  }
+}
+
+/* Example QW card */
+.example-card {
+  background: var(--bg-card);
+  border-left: 4px solid var(--green-500);
+  border-radius: 12px;
+  padding: 28px 26px;
+  border: 1px solid var(--border-subtle);
+  border-left-width: 4px;
+  border-left-color: var(--green-500);
+}
+.example-card .badge-mini { margin-bottom: 14px; }
+.example-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.example-card > p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.mini-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+@media (min-width: 768px) {
+  .mini-stats { grid-template-columns: repeat(4, 1fr); }
+}
+.mini-stat {
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 14px 10px;
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+}
+.mini-stat .val {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.mini-stat .lbl {
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.mini-stat .val.green { color: var(--green-500); }
+.mini-stat .val.purple { color: var(--purple-400); }
+.mini-stat .val.yellow { color: var(--yellow-500); }
+.mini-stat .val.magenta { color: var(--magenta-500); }
+.example-card .closer-text {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ───────────── MODULE 04: PYRAMID ───────────── */
+
+.pyramid-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 36px 0 56px;
+  padding: 24px 0;
+}
+.pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 680px;
+  width: 100%;
+}
+.p-level {
+  position: relative;
+  height: 56px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: white;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  user-select: none;
+}
+.p-level::before {
+  content: attr(data-num);
+  position: absolute;
+  left: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.1em;
+}
+.p-level:hover, .p-level.active {
+  transform: scale(1.04) translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  filter: brightness(1.1);
+}
+@media (min-width: 768px) {
+  .p-level { font-size: 14px; height: 60px; }
+}
+.p-level.l1 { width: 100%; background: #8B5CF6; }
+.p-level.l2 { width: 86%; background: #7C3AED; }
+.p-level.l3 { width: 72%; background: #A855F7; }
+.p-level.l4 { width: 58%; background: #D946EF; }
+.p-level.l5 { width: 44%; background: #EC4899; }
+.p-level.l6 { width: 30%; background: #F97316; }
+
+.pieces {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.piece-card {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 28px;
+  border: 1px solid var(--border-subtle);
+  border-left-width: 4px;
+  overflow: hidden;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+}
+.piece-card:hover, .piece-card.highlight {
+  background: var(--bg-card-hover);
+}
+.piece-card.highlight {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+}
+.piece-card .pn {
+  position: absolute;
+  top: 8px;
+  right: 16px;
+  font-weight: 900;
+  font-size: 64px;
+  opacity: 0.08;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+.piece-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.piece-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.piece-icon i { width: 22px; height: 22px; }
+.piece-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.piece-card .piece-content {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.piece-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 4px;
+}
+.piece-bullets li {
+  font-size: 14px;
+  color: var(--text-muted);
+  position: relative;
+  padding-left: 18px;
+  line-height: 1.6;
+}
+.piece-bullets li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+/* per-piece colors */
+.piece-card.p1 { border-left-color: #8B5CF6; }
+.piece-card.p1 .pn { color: #8B5CF6; }
+.piece-card.p1 .piece-icon { background: rgba(139,92,246,0.18); color: #8B5CF6; }
+.piece-card.p1 .piece-bullets li::before { background: #8B5CF6; }
+
+.piece-card.p2 { border-left-color: #7C3AED; }
+.piece-card.p2 .pn { color: #7C3AED; }
+.piece-card.p2 .piece-icon { background: rgba(124,58,237,0.18); color: #7C3AED; }
+.piece-card.p2 .piece-bullets li::before { background: #7C3AED; }
+
+.piece-card.p3 { border-left-color: #A855F7; }
+.piece-card.p3 .pn { color: #A855F7; }
+.piece-card.p3 .piece-icon { background: rgba(168,85,247,0.18); color: #A855F7; }
+.piece-card.p3 .piece-bullets li::before { background: #A855F7; }
+
+.piece-card.p4 { border-left-color: #D946EF; }
+.piece-card.p4 .pn { color: #D946EF; }
+.piece-card.p4 .piece-icon { background: rgba(217,70,239,0.18); color: #D946EF; }
+.piece-card.p4 .piece-bullets li::before { background: #D946EF; }
+
+.piece-card.p5 { border-left-color: #EC4899; }
+.piece-card.p5 .pn { color: #EC4899; }
+.piece-card.p5 .piece-icon { background: rgba(236,72,153,0.18); color: #EC4899; }
+.piece-card.p5 .piece-bullets li::before { background: #EC4899; }
+
+.piece-card.p6 { border-left-color: #F97316; }
+.piece-card.p6 .pn { color: #F97316; }
+.piece-card.p6 .piece-icon { background: rgba(249,115,22,0.18); color: #F97316; }
+.piece-card.p6 .piece-bullets li::before { background: #F97316; }
+
+.piece-inner-tip {
+  background: #0A0A14;
+  border: 1px solid var(--border-subtle);
+  padding: 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--yellow-500);
+  margin: 14px 0;
+  line-height: 1.5;
+}
+
+/* ───────────── MODULE 05: EQUATION ───────────── */
+
+.equation-wrapper {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 32px 24px;
+  margin: 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .equation-wrapper {
+    flex-direction: row;
+    justify-content: center;
+    gap: 32px;
+    padding: 48px 36px;
+  }
+}
+.eq-label {
+  font-weight: 900;
+  font-size: clamp(22px, 4vw, 32px);
+  letter-spacing: -0.02em;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex-shrink: 0;
+}
+.fraction {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-grow: 1;
+  max-width: 560px;
+  width: 100%;
+}
+.fraction-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.fraction-bar {
+  height: 2px;
+  background: var(--border-medium);
+  width: 100%;
+  margin: 6px 0;
+  border-radius: 1px;
+}
+.fr-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.fr-pill.green { background: rgba(16,185,129,0.15); color: var(--green-400); }
+.fr-pill.purple { background: rgba(139,92,246,0.15); color: var(--purple-400); }
+.fr-pill.red { background: rgba(239,68,68,0.15); color: var(--red-300); }
+.fr-pill.orange { background: rgba(249,115,22,0.15); color: var(--orange-300); }
+.fr-mult {
+  font-weight: 900;
+  font-size: 18px;
+  color: var(--text-muted);
+}
+.eq-arrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 800;
+  font-size: clamp(20px, 2.4vw, 26px);
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.eq-arrow .eq-arrow-tip {
+  color: var(--magenta-500);
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1;
+}
+
+.eq-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+@media (min-width: 768px) {
+  .eq-cards { grid-template-columns: repeat(2, 1fr); }
+}
+.eq-card {
+  background: var(--bg-card);
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid var(--border-subtle);
+  border-top-width: 3px;
+}
+.eq-card.up { border-top-color: var(--green-500); }
+.eq-card.up.purple { border-top-color: var(--purple-500); }
+.eq-card.down.red { border-top-color: var(--red-500); }
+.eq-card.down.orange { border-top-color: var(--orange-500); }
+.eq-card .eq-arrow-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.eq-card.up .eq-arrow-mini { color: var(--green-500); }
+.eq-card.up.purple .eq-arrow-mini { color: var(--purple-400); }
+.eq-card.down .eq-arrow-mini { color: var(--red-500); }
+.eq-card.down.orange .eq-arrow-mini { color: var(--orange-500); }
+.eq-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.eq-card p {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* applied example */
+.ex-applied {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+}
+.ex-applied .badge-mini { margin-bottom: 18px; }
+.ex-applied-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+@media (min-width: 768px) {
+  .ex-applied-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.ex-applied-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--bg-secondary);
+  padding: 14px 16px;
+  border-radius: 8px;
+}
+.ex-applied-item .check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(16,185,129,0.15);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-500);
+  margin-top: 1px;
+}
+.ex-applied-item .check i { width: 12px; height: 12px; }
+.ex-applied-item h5 {
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.ex-applied-item p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+.ex-applied .conclusion {
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--green-400);
+}
+
+/* ───────────── MODULE 06: REAL EXAMPLE ───────────── */
+
+.real-card {
+  background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-elevated) 100%);
+  border: 1px solid var(--purple-600);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+.real-card-head {
+  background: var(--bg-elevated);
+  padding: 26px 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.real-card-head .badge-mini { margin-bottom: 12px; }
+.real-card-head h3 {
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.real-card-head .sub {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.real-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.real-section:last-child { border-bottom: none; }
+@media (min-width: 768px) {
+  .real-section {
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+}
+.real-piece-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.real-piece-tag .num {
+  font-weight: 900;
+  font-size: 22px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.real-piece-tag .name {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.real-piece-tag .ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.real-piece-tag .ic i { width: 16px; height: 16px; }
+
+.rs-1 .num, .rs-1 .name { color: #8B5CF6; }
+.rs-1 .ic { background: rgba(139,92,246,0.18); color: #8B5CF6; }
+.rs-2 .num, .rs-2 .name { color: #7C3AED; }
+.rs-2 .ic { background: rgba(124,58,237,0.18); color: #7C3AED; }
+.rs-3 .num, .rs-3 .name { color: #A855F7; }
+.rs-3 .ic { background: rgba(168,85,247,0.18); color: #A855F7; }
+.rs-4 .num, .rs-4 .name { color: #D946EF; }
+.rs-4 .ic { background: rgba(217,70,239,0.18); color: #D946EF; }
+.rs-5 .num, .rs-5 .name { color: #EC4899; }
+.rs-5 .ic { background: rgba(236,72,153,0.18); color: #EC4899; }
+.rs-6 .num, .rs-6 .name { color: #F97316; }
+.rs-6 .ic { background: rgba(249,115,22,0.18); color: #F97316; }
+
+.real-piece-content {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.real-piece-content ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.real-piece-content ul li {
+  position: relative;
+  padding-left: 18px;
+}
+.real-piece-content ul li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--purple-400);
+}
+
+.real-final-quote {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  max-width: 720px;
+  margin: 28px auto 0;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+/* ───────────── FOOTER ───────────── */
+
+.footer {
+  background: var(--bg-secondary);
+  padding: 40px 24px;
+  text-align: center;
+  border-top: 1px solid var(--border-subtle);
+}
+.footer .logo-row {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  letter-spacing: 0.02em;
+}
+.footer .logo-row .nx {
+  color: var(--purple-400);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.footer .links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.footer .links a:hover { color: var(--purple-300); }
+.footer .copy {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+/* ───────────── FAB ───────────── */
+
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gradient-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  box-shadow: 0 12px 32px rgba(139,92,246,0.4);
+  transition: transform 0.3s, opacity 0.3s, box-shadow 0.3s;
+  opacity: 0;
+  pointer-events: none;
+}
+.fab.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 16px 40px rgba(217,70,239,0.55);
+}
+.fab i { width: 22px; height: 22px; }
+
+@media (max-width: 767px) {
+  .fab { bottom: 16px; right: 16px; width: 48px; height: 48px; }
+  .module { padding: 70px 20px; }
+  .hero { padding: 80px 20px 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fade-in-up { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar" aria-label="Navegación principal">
+  <div class="navbar-inner">
+    <a href="#top" class="navbar-brand">
+      <img src="logo-academy.png" alt="Nexum Academy" />
+    </a>
+    <div class="navbar-pills">
+      <a href="#mod-1" class="navbar-pill"><span class="num">01</span>Mentalidad</a>
+      <a href="#mod-2" class="navbar-pill"><span class="num">02</span>Errores</a>
+      <a href="#mod-3" class="navbar-pill"><span class="num">03</span>Quick Wins</a>
+      <a href="#mod-4" class="navbar-pill"><span class="num">04</span>6 Piezas</a>
+      <a href="#mod-5" class="navbar-pill"><span class="num">05</span>Ecuación</a>
+      <a href="#mod-6" class="navbar-pill"><span class="num">06</span>Ejemplo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow purple"></div>
+  <div class="hero-glow magenta"></div>
+  <div id="hero-sentinel" style="position:absolute; top:80vh; height:1px; width:100%;"></div>
+
+  <div class="hero-inner">
+    <img src="logo-academy.png" alt="Nexum Academy" class="hero-logo fade-in-up" style="--delay:100ms;" />
+
+    <h1>
+      <span class="line fade-in-up" style="--delay:400ms;">CÓMO CREAR TU</span>
+      <span class="line gradient fade-in-up" style="--delay:550ms;">PRIMERA OFERTA DE IA</span>
+      <span class="line fade-in-up" style="--delay:700ms;">y empezar a vender</span>
+    </h1>
+
+    <div class="deco-line fade-in-up" style="--delay:850ms;"></div>
+
+    <p class="hero-subtitle fade-in-up" style="--delay:950ms;">
+      La guía paso a paso que usamos en Nexum AI para construir ofertas que se venden.
+      Sin oferta no hay negocio — aquí te enseñamos a crear la tuya desde cero.
+    </p>
+
+    <nav class="hero-pills fade-in-up" style="--delay:1100ms;" aria-label="Módulos">
+      <a href="#mod-1" class="hero-pill"><span class="num">01</span> Mentalidad</a>
+      <a href="#mod-2" class="hero-pill"><span class="num">02</span> Errores</a>
+      <a href="#mod-3" class="hero-pill"><span class="num">03</span> Quick Wins</a>
+      <a href="#mod-4" class="hero-pill"><span class="num">04</span> Las 6 Piezas</a>
+      <a href="#mod-5" class="hero-pill"><span class="num">05</span> Ecuación</a>
+      <a href="#mod-6" class="hero-pill"><span class="num">06</span> Ejemplo Real</a>
+    </nav>
+
+  </div>
+
+  <div class="scroll-indicator">
+    <i data-lucide="chevron-down"></i>
+  </div>
+</section>
+
+<!-- MÓDULO 01 — MENTALIDAD -->
+<section class="module" id="mod-1">
+  <div class="module-inner">
+    <div class="module-header">
+      <span class="module-bignum">01</span>
+      <span class="badge-module fade-in-up">MÓDULO 01</span>
+      <h2 class="fade-in-up" style="--delay:120ms;">Mentalidad: lo que tienes que saber antes de crear tu oferta</h2>
+      <div class="deco-line left fade-in-up" style="--delay:240ms; margin-top:20px;"></div>
+    </div>
+
+    <p class="lead fade-in-up">
+      Antes de tocar cualquier herramienta, antes de pensar en precios, antes de buscar clientes — necesitas entender algo fundamental: <strong style="color:white;">sin una oferta clara, no tienes un negocio. Tienes un hobby caro.</strong>
+    </p>
+    <p class="lead fade-in-up" style="--delay:120ms;">
+      Y aquí viene lo importante: no puedes pretender empezar con la oferta perfecta. Nadie empieza arriba de todo. Hay niveles, hay un proceso, y hay que respetarlo.
+    </p>
+
+    <div class="card-highlight fade-in-up" style="margin-top:32px; --delay:200ms;">
+      <h3>Tu primera oferta necesita cumplir solo 3 condiciones:</h3>
+      <ul>
+        <li>
+          <span class="check-circle"><i data-lucide="check" style="width:14px;height:14px;"></i></span>
+          <span><strong>Que sea simple.</strong> No necesita ser la mejor oferta del mundo. Necesita ser clara y concreta.</span>
+        </li>
+        <li>
+          <span class="check-circle"><i data-lucide="check" style="width:14px;height:14px;"></i></span>
+          <span><strong>Que sea cobrable.</strong> Que alguien esté dispuesto a pagar por ella. Tiene que resolver un dolor real.</span>
+        </li>
+        <li>
+          <span class="check-circle"><i data-lucide="check" style="width:14px;height:14px;"></i></span>
+          <span><strong>Que sea entregable.</strong> Que puedas entregar el resultado prometido con tus conocimientos actuales.</span>
+        </li>
+      </ul>
+      <p class="closer">Con estas tres cosas, ya estás listo para empezar. La perfección viene después.</p>
+    </div>
+
+    <div class="card-quote fade-in-up" style="margin-top:32px; --delay:200ms;">
+      <p class="quote">"Al inicio, prioriza ganar experiencia antes que ganar dinero."</p>
+      <p>El dinero es una consecuencia del valor que aportas. Si pones los ojos solo en el dinero, eventualmente te vas a frustrar y abandonar — porque el dinero tarda en llegar. Mídete por las horas de trabajo que metes, no por lo que facturas este mes.</p>
+      <p>Piensa que todo lo que tú no estés haciendo ahora, alguien con más hambre lo está haciendo. Y esa persona va a conseguir los clientes y los resultados que tú no estás consiguiendo. La velocidad es lo que más importa.</p>
+    </div>
+
+    <div class="card-tip fade-in-up" style="--delay:200ms;">
+      <h4><i data-lucide="zap" style="width:18px;height:18px;color:var(--yellow-500);"></i> ¿Qué significa esto en la práctica?</h4>
+      <ul>
+        <li>Si tienes un amigo con un negocio, ofrécele trabajar gratis. Necesitas la experiencia real.</li>
+        <li>Si no conoces a nadie, busca un negocio en internet, arma una solución demo y contáctalos.</li>
+        <li>No te quedes perfeccionando tu landing page. Sal a buscar clientes primero.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- MÓDULO 02 — ERRORES -->
+<section class="module" id="mod-2">
+  <div class="module-inner">
+    <div class="module-header">
+      <span class="module-bignum">02</span>
+      <span class="badge-module fade-in-up">MÓDULO 02</span>
+      <h2 class="fade-in-up" style="--delay:120ms;">Los 4 errores que frenan a todos al crear su primera oferta</h2>
+      <div class="deco-line left fade-in-up" style="--delay:240ms; margin-top:20px;"></div>
+    </div>
+
+    <p class="lead fade-in-up">
+      Si arrancas por el camino equivocado, vas a pasar meses construyendo cosas que nadie va a comprar. Estos son los 4 errores más comunes — los hicimos nosotros, y los vemos repetirse todos los días.
+    </p>
+
+    <div class="errors-grid">
+      <article class="error-card fade-in-up" style="--delay:100ms;">
+        <span class="error-num">01</span>
+        <div class="error-card-head">
+          <span class="error-icon"><i data-lucide="x"></i></span>
+          <h3>Empezar con consultoría o auditoría</h3>
+        </div>
+        <p>Todavía no tienes la experiencia necesaria para sentarte frente a un dueño de negocio y decirle qué tiene que cambiar. Para eso necesitas haber pasado por muchas experiencias — buenas y malas. La consultoría viene después, no al principio.</p>
+      </article>
+
+      <article class="error-card fade-in-up" style="--delay:200ms;">
+        <span class="error-num">02</span>
+        <div class="error-card-head">
+          <span class="error-icon"><i data-lucide="x"></i></span>
+          <h3>Querer automatizar toda la empresa</h3>
+        </div>
+        <p>"El que mucho abarca, poco aprieta." Si tienes 100% de energía y la repartes en 10 soluciones distintas, le estás dedicando 10% a cada una. No es lo mismo 10% que 100%. Concéntrate en una sola cosa y dedícale toda tu energía.</p>
+      </article>
+
+      <article class="error-card fade-in-up" style="--delay:300ms;">
+        <span class="error-num">03</span>
+        <div class="error-card-head">
+          <span class="error-icon"><i data-lucide="x"></i></span>
+          <h3>El "agente mágico" que hace todo</h3>
+        </div>
+        <p>No quieres crear una oferta que intente ser la mejor del mundo desde el día uno. Eso te obliga a poner foco en demasiadas cosas a la vez. Una buena primera oferta se centra en algo muy específico — así le dedicas el 100% de tus recursos.</p>
+      </article>
+
+      <article class="error-card fade-in-up" style="--delay:400ms;">
+        <span class="error-num">04</span>
+        <div class="error-card-head">
+          <span class="error-icon"><i data-lucide="x"></i></span>
+          <h3>Arrancar con un proyecto inmenso sin métricas</h3>
+        </div>
+        <p>No puedes pretender arrancar con un mega proyecto si ni siquiera tienes datos de qué tan bien va a salir. Primero necesitas resultados medibles en algo pequeño. Después, con esos números, escalas con confianza.</p>
+      </article>
+    </div>
+
+    <div class="closer-card fade-in-up" style="--delay:200ms;">
+      <p class="lead-line">En este juego hay etapas. Si empiezas por el lugar equivocado, lo único que vas a hacer es frenar tu propio crecimiento.</p>
+      <p class="sub-line">Todo ese tiempo no se pierde — se transforma. Pero si ya empiezas con el plan correcto, ese mismo tiempo se invierte en algo mucho mejor.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MÓDULO 03 — QUICK WINS -->
+<section class="module" id="mod-3">
+  <div class="module-inner">
+    <div class="module-header">
+      <span class="module-bignum">03</span>
+      <span class="badge-module fade-in-up">MÓDULO 03</span>
+      <h2 class="fade-in-up" style="--delay:120ms;">Quick Wins: tu caballo de Troya para entrar a cualquier negocio</h2>
+      <div class="deco-line left fade-in-up" style="--delay:240ms; margin-top:20px;"></div>
+    </div>
+
+    <p class="lead fade-in-up">
+      Una <strong style="color:white;">Quick Win</strong> es exactamente lo que suena: una victoria rápida. Es una solución que resuelve un problema muy específico de un negocio, se entrega en días (no en semanas), y genera un resultado medible al instante. Es tu mejor arma para ganarte la confianza de un cliente nuevo.
+    </p>
+
+    <div class="qw-features">
+      <div class="qw-feat fade-in-up" style="--delay:80ms;">
+        <span class="icon-bubble ib-yellow"><i data-lucide="zap"></i></span>
+        <div>
+          <h4>Resuelve un problema muy específico</h4>
+          <p>No intentes resolver todo. Una sola cosa, bien hecha, clara y concreta.</p>
+        </div>
+      </div>
+      <div class="qw-feat fade-in-up" style="--delay:160ms;">
+        <span class="icon-bubble ib-green"><i data-lucide="clock"></i></span>
+        <div>
+          <h4>Entregable en días, no en semanas</h4>
+          <p>Si tarda más de una semana, no es una Quick Win. Guarda eso para cuando tengas más experiencia.</p>
+        </div>
+      </div>
+      <div class="qw-feat fade-in-up" style="--delay:240ms;">
+        <span class="icon-bubble ib-purple"><i data-lucide="copy"></i></span>
+        <div>
+          <h4>Replicable a muchos negocios</h4>
+          <p>No sirve una solución "solo para empresas que reforman baños en Estados Unidos". Tiene que aplicar a miles de negocios.</p>
+        </div>
+      </div>
+      <div class="qw-feat fade-in-up" style="--delay:320ms;">
+        <span class="icon-bubble ib-magenta"><i data-lucide="bar-chart-2"></i></span>
+        <div>
+          <h4>Medible y con retorno rápido</h4>
+          <p>Si no lo puedes medir, no existe. Necesitas poder decirle al cliente exactamente qué mejoró y cuánto.</p>
+        </div>
+      </div>
+      <div class="qw-feat fade-in-up" style="--delay:400ms;">
+        <span class="icon-bubble ib-pink"><i data-lucide="trending-up"></i></span>
+        <div>
+          <h4>Escalable hacia más soluciones</h4>
+          <p>Tu Quick Win es la puerta de entrada. Tiene que permitirte después ofrecer más cosas al mismo cliente.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider-pill"></div>
+
+    <h3 class="section-title fade-in-up">La estrategia del Caballo de Troya</h3>
+
+    <div class="trojan-card fade-in-up" style="--delay:120ms;">
+      <div class="emoji">🏛️</div>
+      <p>¿Te acordás de la historia de los espartanos en Troya? Tenían que conquistar una ciudad amurallada, pero eran pocos. Entonces construyeron un caballo de madera hueco, metieron soldados adentro, y lo presentaron como un regalo. Una vez adentro, salieron y tomaron la ciudad.</p>
+      <p>Tu primera oferta tiene que ser exactamente eso: <strong style="color:var(--purple-300);">un Caballo de Troya</strong>. Algo con lo que puedas <strong style="color:white;">entrar</strong> al negocio. Una vez adentro, ya le vas a poder ofrecer todas las demás soluciones que tienes.</p>
+    </div>
+
+    <div class="trojan-flow">
+      <div class="tf-block green fade-in-up" style="--delay:80ms;">
+        <span class="tf-icon green"><i data-lucide="door-open"></i></span>
+        <span class="tf-title">Entrás con la Quick Win</span>
+        <span class="tf-example">"Analizador de pagos por WhatsApp"</span>
+        <span class="tf-label">Entrega: 2-3 días</span>
+      </div>
+
+      <div class="tf-arrow fade-in-up" style="--delay:160ms;">
+        <span class="arrow-text">Te ganaste la confianza</span>
+        <span class="arrow-vis"></span>
+      </div>
+
+      <div class="tf-block purple fade-in-up" style="--delay:240ms;">
+        <span class="tf-icon purple"><i data-lucide="layers"></i></span>
+        <span class="tf-title">Ofrecés más soluciones</span>
+        <ul class="tf-list">
+          <li>Agente de IA para atención</li>
+          <li>Dashboard de reservas</li>
+          <li>Reportes automáticos semanales</li>
+        </ul>
+        <span class="tf-label">Upsell natural</span>
+      </div>
+
+      <div class="tf-arrow fade-in-up" style="--delay:320ms;">
+        <span class="arrow-text">Crecés con el cliente</span>
+        <span class="arrow-vis"></span>
+      </div>
+
+      <div class="tf-block magenta fade-in-up" style="--delay:400ms;">
+        <span class="tf-icon magenta"><i data-lucide="trophy"></i></span>
+        <span class="tf-title">Te convertís en su referente</span>
+        <span class="tf-example">Retainer mensual + nuevos proyectos</span>
+        <span class="tf-label">Relación a largo plazo</span>
+      </div>
+    </div>
+
+    <h3 class="section-title fade-in-up" style="margin-top:40px;">Ejemplo real: el Analizador de Pagos</h3>
+
+    <div class="example-card fade-in-up" style="--delay:120ms;">
+      <span class="badge-mini green">Ejemplo Real</span>
+      <h3>Quick Win: Analizador de pagos por WhatsApp</h3>
+      <p>Cada vez que un negocio recibe una transferencia por WhatsApp, el sistema la analiza automáticamente y registra los datos en un Google Sheet. Además, le envía una notificación al dueño. Simple, rápido y medible.</p>
+
+      <div class="mini-stats">
+        <div class="mini-stat">
+          <div class="val green" data-count="2-3">2-3 días</div>
+          <div class="lbl">Tiempo de entrega</div>
+        </div>
+        <div class="mini-stat">
+          <div class="val purple" data-count="100">100%</div>
+          <div class="lbl">Tasa de registro</div>
+        </div>
+        <div class="mini-stat">
+          <div class="val yellow">&lt; $0.1</div>
+          <div class="lbl">Costo por análisis</div>
+        </div>
+        <div class="mini-stat">
+          <div class="val magenta">∞</div>
+          <div class="lbl">Negocios aplicables</div>
+        </div>
+      </div>
+
+      <p class="closer-text">¿Qué negocio no recibe transferencias por celular? Más de la mitad. Y esa es exactamente la razón por la que esta Quick Win funciona tan bien como puerta de entrada.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MÓDULO 04 — LAS 6 PIEZAS -->
+<section class="module" id="mod-4">
+  <div class="module-inner">
+    <div class="module-header">
+      <span class="module-bignum">04</span>
+      <span class="badge-module fade-in-up">MÓDULO 04</span>
+      <h2 class="fade-in-up" style="--delay:120ms;">Las 6 piezas que sí o sí tiene que tener tu oferta</h2>
+      <div class="deco-line left fade-in-up" style="--delay:240ms; margin-top:20px;"></div>
+    </div>
+
+    <p class="lead fade-in-up">
+      Una buena oferta no es solo "tengo algo y lo vendo". Tiene una estructura. Nosotros la separamos en 6 piezas — si alguna falta o está floja, la oferta se cae. Recórrelas en orden: cada una construye sobre la anterior.
+    </p>
+
+    <div class="pyramid-wrapper">
+      <div class="pyramid" id="pyramid">
+        <div class="p-level l6 fade-in-up" data-num="06" data-piece="6" style="--delay:0ms;">Escalabilidad</div>
+        <div class="p-level l5 fade-in-up" data-num="05" data-piece="5" style="--delay:120ms;">Validez</div>
+        <div class="p-level l4 fade-in-up" data-num="04" data-piece="4" style="--delay:240ms;">Riesgos y Límites</div>
+        <div class="p-level l3 fade-in-up" data-num="03" data-piece="3" style="--delay:360ms;">Tiempo</div>
+        <div class="p-level l2 fade-in-up" data-num="02" data-piece="2" style="--delay:480ms;">Estructura</div>
+        <div class="p-level l1 fade-in-up" data-num="01" data-piece="1" style="--delay:600ms;">Resultado</div>
+      </div>
+    </div>
+
+    <div class="pieces">
+      <article class="piece-card p1 fade-in-up" id="piece-1">
+        <span class="pn">01</span>
+        <div class="piece-head">
+          <span class="piece-icon"><i data-lucide="target"></i></span>
+          <h3>Resultado: ¿qué va a cambiar en el negocio?</h3>
+        </div>
+        <p class="piece-content">Si el negocio está en el punto A, ¿a qué punto B lo vas a llevar con tu oferta? Necesitas poder decir exactamente qué resultado concreto le vas a generar. No "le voy a meter IA" — sino <strong style="color:white;">"va a dejar de perder el 15% de sus comprobantes de pago"</strong>.</p>
+        <ul class="piece-bullets">
+          <li>¿Qué dolor específico resuelve tu oferta?</li>
+          <li>¿Cómo se ve el "después" para el cliente?</li>
+          <li>¿Es un resultado que se puede medir con números?</li>
+        </ul>
+      </article>
+
+      <article class="piece-card p2 fade-in-up" id="piece-2">
+        <span class="pn">02</span>
+        <div class="piece-head">
+          <span class="piece-icon"><i data-lucide="settings"></i></span>
+          <h3>Estructura: ¿cómo lo vas a hacer?</h3>
+        </div>
+        <p class="piece-content">Ok, sabes qué resultado quieres generar. Ahora: ¿cómo? ¿Qué herramientas vas a usar? ¿Cuáles son los pasos? ¿Qué casos borde pueden aparecer? ¿Qué problemas podrías tener? Antes de tocar una sola herramienta, tienes que tener esto mapeado.</p>
+        <ul class="piece-bullets">
+          <li>¿Qué plataformas necesitas? (n8n, ManyChat, Airtable, etc.)</li>
+          <li>¿Cuáles son los pasos del flujo de principio a fin?</li>
+          <li>¿Qué puede salir mal y cómo lo resolvés?</li>
+        </ul>
+      </article>
+
+      <article class="piece-card p3 fade-in-up" id="piece-3">
+        <span class="pn">03</span>
+        <div class="piece-head">
+          <span class="piece-icon"><i data-lucide="clock"></i></span>
+          <h3>Tiempo: ¿cuánto tiempo te va a llevar?</h3>
+        </div>
+        <p class="piece-content">Una vez que tienes el resultado y la estructura, necesitas ser honesto con el tiempo. ¿Puedes entregarlo en días? ¿Semanas? Recuerda: al principio queremos Quick Wins — si tu oferta tarda un mes en entregarse, probablemente no es la oferta correcta para arrancar.</p>
+        <ul class="piece-bullets">
+          <li>¿En cuántos días puedes tener una V1 funcionando?</li>
+          <li>¿Cuánto tiempo necesitas para la versión mejorada?</li>
+          <li>¿El cliente puede ver resultados rápido o tiene que esperar?</li>
+        </ul>
+      </article>
+
+      <article class="piece-card p4 fade-in-up" id="piece-4">
+        <span class="pn">04</span>
+        <div class="piece-head">
+          <span class="piece-icon"><i data-lucide="shield-alert"></i></span>
+          <h3>Riesgos y Límites: ¿qué puede salir mal?</h3>
+        </div>
+        <p class="piece-content">Toda oferta tiene riesgos. ¿Qué pasa si el sistema se equivoca? ¿Perdemos datos? ¿Se cae el servicio? También necesitas saber tus límites: ¿te estás exponiendo demasiado? ¿Estás prometiendo algo que no puedes garantizar? Mejor saberlo antes que después.</p>
+        <ul class="piece-bullets">
+          <li>¿Qué riesgo hay si la solución falla?</li>
+          <li>¿Estás manejando datos sensibles del cliente?</li>
+          <li>¿Tienes un plan B si algo no funciona como esperabas?</li>
+        </ul>
+      </article>
+
+      <article class="piece-card p5 fade-in-up" id="piece-5">
+        <span class="pn">05</span>
+        <div class="piece-head">
+          <span class="piece-icon"><i data-lucide="check-circle"></i></span>
+          <h3>Validez: ¿esto ya funciona en el mercado?</h3>
+        </div>
+        <p class="piece-content">Aquí viene una verdad incómoda: si nadie más está ofreciendo algo parecido a lo que quieres vender, lo más probable es que no sea tan buena idea como piensas. Las cosas buenas ya están inventadas. Lo que tú tienes que encontrar no es la gema oculta — es algo que ya está validado y que tú puedes hacer mejor.</p>
+        <div class="piece-inner-tip">💡 Si un empresario ya te pagó por esto, la necesidad está validada. Si un negocio puso su tarjeta y su confianza, es porque el dolor es real.</div>
+        <ul class="piece-bullets">
+          <li>¿Ya hay gente ofreciendo esto en el mercado?</li>
+          <li>¿Alguien ya te pagó o mostró interés genuino?</li>
+          <li>¿Puedes encontrar casos de éxito similares?</li>
+        </ul>
+      </article>
+
+      <article class="piece-card p6 fade-in-up" id="piece-6">
+        <span class="pn">06</span>
+        <div class="piece-head">
+          <span class="piece-icon"><i data-lucide="rocket"></i></span>
+          <h3>Escalabilidad: ¿se puede crecer a partir de esto?</h3>
+        </div>
+        <p class="piece-content">No queremos instalar algo y desaparecer. Queremos que esa primera solución sea la base para seguir creciendo con el cliente. ¿Tiene sentido agregarle cosas después? ¿Puedes pasar de un proyecto puntual a un retainer mensual? Eso es escalabilidad.</p>
+        <ul class="piece-bullets">
+          <li>¿Qué soluciones puedes agregar encima de esta?</li>
+          <li>¿El cliente va a necesitar mantenimiento o mejoras?</li>
+          <li>¿Puedes convertir esto en un ingreso recurrente?</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="closer-card fade-in-up" style="margin-top:36px;">
+      <p class="lead-line">No estás vendiendo "IA". Estás vendiendo resultados, confianza, y un sistema que optimiza procesos específicos con un retorno medible.</p>
+      <p class="sub-line">Lo que no se mide, no existe. Todas tus ofertas tienen que estar respaldadas por números.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MÓDULO 05 — ECUACIÓN -->
+<section class="module" id="mod-5">
+  <div class="module-inner">
+    <div class="module-header">
+      <span class="module-bignum">05</span>
+      <span class="badge-module fade-in-up">MÓDULO 05</span>
+      <h2 class="fade-in-up" style="--delay:120ms;">La ecuación que te dice si tu oferta es buena o mala</h2>
+      <div class="deco-line left fade-in-up" style="--delay:240ms; margin-top:20px;"></div>
+    </div>
+
+    <p class="lead fade-in-up">
+      <strong style="color:white;">Alex Hormozi</strong> planteó una ecuación que nosotros usamos para absolutamente todo. No solo para las ofertas de la agencia — también para la formación que estás leyendo ahora mismo. Es simple, poderosa, y una vez que la entiendas, nunca más vas a crear una oferta a ciegas.
+    </p>
+
+    <div class="equation-wrapper fade-in-up" style="--delay:120ms;">
+      <span class="eq-label">VALOR =</span>
+      <div class="fraction">
+        <div class="fraction-row">
+          <span class="fr-pill green">Resultado Soñado</span>
+          <span class="fr-mult">×</span>
+          <span class="fr-pill purple">Probabilidad de Éxito</span>
+        </div>
+        <div class="fraction-bar"></div>
+        <div class="fraction-row">
+          <span class="fr-pill red">Demora</span>
+          <span class="fr-mult">×</span>
+          <span class="fr-pill orange">Esfuerzos</span>
+        </div>
+      </div>
+      <span class="eq-arrow"><span class="eq-arrow-tip">→</span><span class="gradient-text">Mayor valor</span></span>
+    </div>
+
+    <div class="eq-cards">
+      <div class="eq-card up fade-in-up" style="--delay:80ms;">
+        <span class="eq-arrow-mini">↑ Subir</span>
+        <h4>Resultado Soñado</h4>
+        <p>¿Cuál es el mejor resultado posible que puede obtener el cliente? Cuanto más ambicioso y real sea, más valor tiene tu oferta.</p>
+      </div>
+      <div class="eq-card up purple fade-in-up" style="--delay:160ms;">
+        <span class="eq-arrow-mini">↑ Subir</span>
+        <h4>Probabilidad de Éxito</h4>
+        <p>¿Qué tan probable es que el resultado realmente se cumpla? Necesitas datos, casos de éxito, pruebas. No promesas vacías.</p>
+      </div>
+      <div class="eq-card down red fade-in-up" style="--delay:240ms;">
+        <span class="eq-arrow-mini">↓ Bajar</span>
+        <h4>Demora</h4>
+        <p>¿Cuánto tarda el cliente en ver resultados? Cuanto menor sea la espera, más atractiva es tu oferta. Las Quick Wins ganan aquí.</p>
+      </div>
+      <div class="eq-card down orange fade-in-up" style="--delay:320ms;">
+        <span class="eq-arrow-mini">↓ Bajar</span>
+        <h4>Esfuerzos y Sacrificios</h4>
+        <p>¿Cuánto le cuesta al cliente implementar tu solución? Herramientas, cambio de procesos, tiempo de su equipo. Cuanto menos fricción, mejor.</p>
+      </div>
+    </div>
+
+    <div class="ex-applied fade-in-up" style="--delay:120ms;">
+      <span class="badge-mini purple">Ejemplo: Analizador de Pagos</span>
+      <div class="ex-applied-grid">
+        <div class="ex-applied-item">
+          <span class="check"><i data-lucide="check"></i></span>
+          <div>
+            <h5>Resultado Soñado</h5>
+            <p>No pierde ni un centavo. Al contador siempre le dan bien las cuentas.</p>
+          </div>
+        </div>
+        <div class="ex-applied-item">
+          <span class="check"><i data-lucide="check"></i></span>
+          <div>
+            <h5>Probabilidad de Éxito</h5>
+            <p>98-100% de tasa de registro. Prácticamente infalible.</p>
+          </div>
+        </div>
+        <div class="ex-applied-item">
+          <span class="check"><i data-lucide="check"></i></span>
+          <div>
+            <h5>Demora</h5>
+            <p>2-3 días para tenerlo funcionando.</p>
+          </div>
+        </div>
+        <div class="ex-applied-item">
+          <span class="check"><i data-lucide="check"></i></span>
+          <div>
+            <h5>Esfuerzos</h5>
+            <p>Solo necesita Google Sheet (gratis) y un VPS compartido. Costo por análisis &lt; $0.1 USD.</p>
+          </div>
+        </div>
+      </div>
+      <p class="conclusion">Resultado: ALTO VALOR → Quick Win perfecta.</p>
+    </div>
+
+    <div class="card-tip fade-in-up" style="--delay:160ms;">
+      <h4><i data-lucide="lightbulb" style="width:18px;height:18px;color:var(--yellow-500);"></i> Pro tip</h4>
+      <p style="font-size:14px;color:var(--text-secondary);line-height:1.65;margin-bottom:8px;">No pretendas dominar esta ecuación de un día para el otro. Úsala como herramienta: cada vez que tengas una idea de oferta, pásala por estos 4 filtros. Con el tiempo, te va a salir automático.</p>
+      <p style="font-size:13px;color:var(--text-muted);font-style:italic;line-height:1.6;">Tip: pásale tu idea de oferta a una IA junto con esta ecuación y pídele que te ayude a evaluarla. Es un shortcut muy efectivo.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- MÓDULO 06 — EJEMPLO REAL -->
+<section class="module" id="mod-6">
+  <div class="module-inner">
+    <div class="module-header">
+      <span class="module-bignum">06</span>
+      <span class="badge-module fade-in-up">MÓDULO 06</span>
+      <h2 class="fade-in-up" style="--delay:120ms;">Ejemplo real: oferta para clínicas odontológicas</h2>
+      <div class="deco-line left fade-in-up" style="--delay:240ms; margin-top:20px;"></div>
+    </div>
+
+    <p class="lead fade-in-up">
+      Para que todo lo anterior no quede en teoría, vamos a recorrer un ejemplo real. Así es como se ve una oferta armada correctamente, pieza por pieza. Este es un caso que construimos y vendimos — no es inventado.
+    </p>
+
+    <article class="real-card fade-in-up" style="--delay:120ms;">
+      <header class="real-card-head">
+        <span class="badge-mini magenta">Caso Real</span>
+        <h3>Agente de IA para gestión de turnos en clínicas</h3>
+        <p class="sub">Nicho: Clínicas odontológicas</p>
+      </header>
+
+      <div class="real-section rs-1">
+        <div class="real-piece-tag">
+          <span class="ic"><i data-lucide="target"></i></span>
+          <div>
+            <div class="num">01</div>
+            <div class="name">Resultado</div>
+          </div>
+        </div>
+        <div class="real-piece-content">
+          Aumentar el show rate (la gente que realmente viene a su turno) y reducir el tiempo que el equipo pierde en tareas manuales de agendamiento.
+        </div>
+      </div>
+
+      <div class="real-section rs-2">
+        <div class="real-piece-tag">
+          <span class="ic"><i data-lucide="settings"></i></span>
+          <div>
+            <div class="num">02</div>
+            <div class="name">Estructura</div>
+          </div>
+        </div>
+        <div class="real-piece-content">
+          <ul>
+            <li>Respuesta automática por WhatsApp: bienvenida, toma de datos y agendamiento.</li>
+            <li>Registro automático en CRM con estados del turno, servicio y fuente del contacto.</li>
+            <li>Escalamiento a humano en emergencias, pagos o consultas complejas.</li>
+            <li>Formulario para registros presenciales que se sincroniza con el CRM.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="real-section rs-3">
+        <div class="real-piece-tag">
+          <span class="ic"><i data-lucide="clock"></i></span>
+          <div>
+            <div class="num">03</div>
+            <div class="name">Tiempo</div>
+          </div>
+        </div>
+        <div class="real-piece-content">
+          V1 operativa: 10-14 días. V2 con analizador de pagos y mejoras: 14-21 días.
+        </div>
+      </div>
+
+      <div class="real-section rs-4">
+        <div class="real-piece-tag">
+          <span class="ic"><i data-lucide="shield-alert"></i></span>
+          <div>
+            <div class="num">04</div>
+            <div class="name">Riesgos</div>
+          </div>
+        </div>
+        <div class="real-piece-content">
+          Riesgo principal: que el agente agende mal un horario. Mitigación: validación doble con el calendario. Límite: no reemplaza consultas médicas — siempre escala a un profesional.
+        </div>
+      </div>
+
+      <div class="real-section rs-5">
+        <div class="real-piece-tag">
+          <span class="ic"><i data-lucide="check-circle"></i></span>
+          <div>
+            <div class="num">05</div>
+            <div class="name">Validez</div>
+          </div>
+        </div>
+        <div class="real-piece-content">
+          Hay cientos de clínicas buscando esto activamente. El primer cliente pagó con tarjeta sin dudar. La necesidad está más que validada.
+        </div>
+      </div>
+
+      <div class="real-section rs-6">
+        <div class="real-piece-tag">
+          <span class="ic"><i data-lucide="rocket"></i></span>
+          <div>
+            <div class="num">06</div>
+            <div class="name">Escalabilidad</div>
+          </div>
+        </div>
+        <div class="real-piece-content">
+          Desde esta base se puede agregar: analizador de pagos, reportes automáticos semanales, dashboard de reservas, agente para redes sociales. Potencial de retainer mensual alto.
+        </div>
+      </div>
+    </article>
+
+    <p class="real-final-quote fade-in-up">
+      ¿Ves cómo se conecta todo? Cada pieza encaja. Y lo que empezó como una Quick Win de agendamiento, hoy es una relación a largo plazo con el cliente.
+    </p>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="logo-row"><span class="nx">NEXUM AI™</span> · Agencia de IA y Automatización</div>
+  <div class="links">
+    <a href="https://nexumai.online" target="_blank" rel="noopener">nexumai.online</a>
+    <span style="color:var(--text-dim);">·</span>
+    <a href="https://instagram.com/nexum.ai" target="_blank" rel="noopener">@nexum.ai</a>
+  </div>
+  <div class="copy">© 2025 Nexum AI — Todos los derechos reservados</div>
+</footer>
+
+<!-- FAB -->
+<button class="fab" id="fab" aria-label="Volver arriba">
+  <i data-lucide="chevron-up"></i>
+</button>
+
+<script>
+(function() {
+  // Initialize Lucide icons
+  if (window.lucide) lucide.createIcons();
+
+  // ─── IntersectionObserver for fade-in-up ───
+  const fadeEls = document.querySelectorAll('.fade-in-up');
+  const fadeObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          fadeObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.15, rootMargin: '0px 0px -50px 0px' }
+  );
+  fadeEls.forEach((el) => fadeObserver.observe(el));
+
+  // ─── Navbar visibility on scroll past hero ───
+  const navbar = document.getElementById('navbar');
+  const sentinel = document.getElementById('hero-sentinel');
+  if (sentinel && navbar) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting && entry.boundingClientRect.top < 0) {
+            navbar.classList.add('visible');
+          } else {
+            navbar.classList.remove('visible');
+          }
+        });
+      },
+      { threshold: 0 }
+    );
+    navObserver.observe(sentinel);
+  }
+
+  // ─── FAB visibility ───
+  const fab = document.getElementById('fab');
+  if (fab) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > window.innerHeight * 0.8) {
+        fab.classList.add('visible');
+      } else {
+        fab.classList.remove('visible');
+      }
+    }, { passive: true });
+    fab.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // ─── Pyramid hover ↔ piece highlight ───
+  const pyramidLevels = document.querySelectorAll('.p-level');
+  pyramidLevels.forEach((lvl) => {
+    const pieceNum = lvl.getAttribute('data-piece');
+    const target = document.getElementById('piece-' + pieceNum);
+    const enter = () => {
+      lvl.classList.add('active');
+      if (target) target.classList.add('highlight');
+    };
+    const leave = () => {
+      lvl.classList.remove('active');
+      if (target) target.classList.remove('highlight');
+    };
+    lvl.addEventListener('mouseenter', enter);
+    lvl.addEventListener('mouseleave', leave);
+    lvl.addEventListener('focus', enter);
+    lvl.addEventListener('blur', leave);
+    lvl.setAttribute('tabindex', '0');
+    lvl.addEventListener('click', () => {
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  // ─── CountUp on stats ───
+  const countEls = document.querySelectorAll('[data-count]');
+  const easeOut = (t) => 1 - Math.pow(1 - t, 4);
+  const animateCount = (el) => {
+    const target = el.getAttribute('data-count');
+    const numeric = parseFloat(target);
+    if (isNaN(numeric) || target.includes('-')) return; // skip ranges
+    const original = el.textContent;
+    const suffix = original.replace(/[\d.,]/g, '').trim();
+    const duration = 1500;
+    const start = performance.now();
+    const tick = (now) => {
+      const elapsed = now - start;
+      const t = Math.min(elapsed / duration, 1);
+      const val = Math.round(numeric * easeOut(t));
+      el.textContent = val + (suffix.startsWith('%') ? '%' : '') ;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = original;
+    };
+    requestAnimationFrame(tick);
+  };
+  const countObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.5 }
+  );
+  countEls.forEach((el) => countObserver.observe(el));
+})();
+</script>
+
+</body>
+</html>
